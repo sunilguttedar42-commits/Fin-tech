@@ -1,0 +1,205 @@
+
+/* SMART FINANCE ASSISTANT */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f4f8;
+    color: #172b4d;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg, #123b70, #1675c5);
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 15px;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: white;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+nav a {
+    text-decoration: none;
+    color: #123b70;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #1685df;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* HEADINGS */
+
+h2 {
+    margin-bottom: 20px;
+    color: #123b70;
+}
+
+/* DASHBOARD CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+    border-left: 5px solid #1675c5;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #60758e;
+    font-size: 16px;
+}
+
+.card p {
+    color: #123b70;
+    font-size: 27px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* SECTIONS */
+
+section {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* INPUT FIELDS */
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #ccd5e0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: #1675c5;
+}
+
+/* BUTTONS */
+
+button {
+    background: #1675c5;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #123b70;
+}
+
+/* TRANSACTIONS */
+
+.transaction {
+    padding: 15px;
+    border-bottom: 1px solid #e1e7ef;
+    font-size: 15px;
+}
+
+/* FRAUD RESULT */
+
+#fraudResult {
+    font-weight: bold;
+    color: #123b70;
+}
+
+/* FOOTER */
+
+footer {
+    background: #123b70;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 35px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card p {
+        font-size: 20px;
+    }
+
+    section {
+        padding: 18px;
+    }
+}
