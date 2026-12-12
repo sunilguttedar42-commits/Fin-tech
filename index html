@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Finance Assistant</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f2f6fc;
+  color: #172b4d;
+}
+
+header {
+  background: #123b70;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header p {
+  margin-top: 8px;
+  color: #dceaff;
+}
+
+nav {
+  background: #ffffff;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+nav a {
+  color: #123b70;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2 {
+  margin: 20px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #dce3ed;
+}
+
+.card h3 {
+  color: #53677f;
+  font-size: 15px;
+}
+
+.card p {
+  font-size: 23px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+section {
+  background: white;
+  margin-top: 25px;
+  padding: 22px;
+  border-radius: 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccd5e0;
+  border-radius: 7px;
+}
+
+button {
+  background: #1765c0;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+button:hover {
+  background: #104b91;
+}
+
+#transactions {
+  margin-top: 15px;
+}
+
+.transaction {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+footer {
+  background: #123b70;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Smart Finance Assistant</h1>
+  <p>Manage Money. Track Expenses. Save Better.</p>
+</header>
+
+<nav>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#income">Income</a>
+  <a href="#expenses">Expenses</a>
+  <a href="#savings">Savings</a>
+  <a href="#fraud">Fraud Detection</a>
+</nav>
+
+<div class="container">
+
+<section id="dashboard">
+  <h2>Financial Dashboard</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Total Income</h3>
+      <p id="incomeTotal">₹0</p>
+    </div>
+
+    <div class="card">
+      <h3>Total Expenses</h3>
+      <p id="expenseTotal">₹0</p>
+    </div>
+
+    <div class="card">
+      <h3>Available Balance</h3>
+      <p id="balance">₹0</p>
+    </div>
+
+    <div class="card">
+      <h3>Savings</h3>
+      <p id="savingsTotal">₹0</p>
+    </div>
+  </div>
+</section>
+
+<section id="income">
+  <h2>Add Income</h2>
+  <input type="number" id="incomeAmount" placeholder="Enter income amount">
+  <button onclick="addIncome()">Add Income</button>
+</section>
+
+<section id="expenses">
+  <h2>Add Expenses</h2>
+  <input type="number" id="expenseAmount" placeholder="Enter expense amount">
+  <input type="text" id="expenseName" placeholder="Expense description">
+  <button onclick="addExpense()">Add Expense</button>
+</section>
+
+<section id="savings">
+  <h2>Savings Management</h2>
+  <input type="number" id="savingAmount" placeholder="Enter savings amount">
+  <button onclick="addSavings()">Add Savings</button>
+</section>
+
+<section id="fraud">
+  <h2>Payment Fraud Detection (Demo)</h2>
+  <p>Enter a sample transaction amount to test the demo.</p>
+  <input type="number" id="paymentAmount" placeholder="Enter payment amount">
+  <button onclick="checkFraud()">Check Transaction</button>
+  <p id="fraudResult" style="margin-top:15px;"></p>
+  <small>This is a simple demonstration, not a real fraud detection system.</small>
+</section>
+
+<section>
+  <h2>Recent Transactions</h2>
+  <div id="transactions">No transactions yet.</div>
+</section>
+
+</div>
+
+<footer>
+  <p>Smart Finance Assistant | FinTech Student Project</p>
+</footer>
+
+<script>
+let income = 0;
+let expenses = 0;
+let savings = 0;
+
+function updateDashboard() {
+  document.getElementById("incomeTotal").innerText =
+    "₹" + income;
+
+  document.getElementById("expenseTotal").innerText =
+    "₹" + expenses;
+
+  document.getElementById("balance").innerText =
+    "₹" + (income - expenses - savings);
+
+  document.getElementById("savingsTotal").innerText =
+    "₹" + savings;
+}
+
+function addTransaction(name, amount, type) {
+  const box = document.getElementById("transactions");
+
+  if (box.innerText === "No transactions yet.") {
+    box.innerHTML = "";
+  }
+
+  const item = document.createElement("div");
+  item.className = "transaction";
+  item.textContent = type + " - " + name + " - ₹" + amount;
+  box.prepend(item);
+}
+
+function addIncome() {
+  let amount = Number(document.getElementById("incomeAmount").value);
+
+  if (amount <= 0 || !Number.isFinite(amount)) {
+    alert("Enter a valid income amount");
+    return;
+  }
+
+  income += amount;
+  addTransaction("Income", amount, "Income");
+  document.getElementById("incomeAmount").value = "";
+  updateDashboard();
+}
+
+function addExpense() {
+  let amount = Number(document.getElementById("expenseAmount").value);
+  let name = document.getElementById("expenseName").value.trim();
+
+  if (amount <= 0 || !Number.isFinite(amount) || !name) {
+    alert("Enter a valid amount and description");
+    return;
+  }
+
+  expenses += amount;
+  addTransaction(name, amount, "Expense");
+  document.getElementById("expenseAmount").value = "";
+  document.getElementById("expenseName").value = "";
+  updateDashboard();
+}
+
+function addSavings() {
+  let amount = Number(document.getElementById("savingAmount").value);
+
+  if (amount <= 0 || !Number.isFinite(amount) ||
+      amount > income - expenses - savings) {
+    alert("Enter a valid amount within your available balance");
+    return;
+  }
+
+  savings += amount;
+  addTransaction("Savings", amount, "Saved");
+  document.getElementById("savingAmount").value = "";
+  updateDashboard();
+}
+
+function checkFraud() {
+  let amount = Number(document.getElementById("paymentAmount").value);
+  let result = document.getElementById("fraudResult");
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    result.innerText = "Please enter a valid amount.";
+    return;
+  }
+
+  if (amount >= 50000) {
+    result.innerText =
+      "⚠️ Review needed: This high-value sample transaction needs further checking.";
+  } else {
+    result.innerText =
+      "✅ No high-value warning in this simple demo. This does not prove the payment is safe.";
+  }
+}
+updateDashboard();
+</script>
+
+</body>
+</html>
